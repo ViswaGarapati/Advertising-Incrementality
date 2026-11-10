@@ -1,0 +1,5 @@
+Target lift per 100,000 | Required total users
+                     10 |           12,232,473
+                     20 |            3,155,630
+                     50 |              551,367
+                    100 |              156,969

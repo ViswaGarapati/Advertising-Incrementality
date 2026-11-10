@@ -1,0 +1,11 @@
+Arm 0: 314,279 training users, 611 conversions
+Arm 1: 1,781,984 training users, 5,505 conversions
+
+Matched validation users: 2,793,463
+Largest control probability difference:   0.000e+00
+Largest treatment probability difference: 0.000e+00
+Changed conversion-target memberships: 0
+Changed uplift-target memberships:     0
+
+Both 25% validation audiences reproduced exactly.
+Frozen model saved to: /home/IBN-5100/Projects/advertising-incrementality/models/frozen_regression.json

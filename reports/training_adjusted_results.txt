@@ -1,0 +1,23 @@
+Pass 1 of 2: fitting the baseline models...
+Pass 2 of 2: evaluating the opposite folds...
+
+Training results per 100,000 eligible users
+Unadjusted     113.58   95% CI [104.91, 122.25]
+Adjusted        90.02   95% CI [81.81, 98.24]
+Reduction in standard error: 5.23%
+
+Feature contributions per 100,000 eligible users
+f4     +10.38
+f10     -5.95
+f3      +5.16
+f11     +4.09
+f9      +3.06
+f5      +2.94
+f6      +2.54
+f8      +0.94
+f1      +0.83
+f7      -0.76
+f2      +0.24
+f0      +0.09
+Total explained: +23.56
+Observed shift:  +23.56

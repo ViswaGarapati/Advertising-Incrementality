@@ -1,0 +1,16 @@
+VALIDATION RESULTS BY DR UPLIFT QUARTILE
+Quartile      Control    Treatment    Lift per 100,000       95% CI
+       1      100,633      597,733        377.63    [319.38, 435.88]
+       2      106,522      591,844         22.32    [13.47, 31.17]
+       3      106,496      591,870         15.76    [6.06, 25.46]
+       4      106,129      592,236         23.40    [7.27, 39.54]
+
+POLICY COMPARISON PER 100,000 ELIGIBLE USERS
+DR uplift targeting:     94.41
+Conversion targeting:    100.63
+Random targeting:        29.67
+
+PAIRED VALIDATION COMPARISON
+Users selected by both: 476,977 (68.30% of DR targets)
+Conversion minus DR uplift per 100,000 eligible users: +6.22
+Approximate paired 95% CI: [+1.36, +11.07]

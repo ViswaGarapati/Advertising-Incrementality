@@ -1,0 +1,13 @@
+Fitting control and treatment models...
+Arm 0: fitted on 314,279 users, 611 conversions
+Arm 1: fitted on 1,781,984 users, 5,505 conversions
+Scoring validation users...
+
+Validation users ranked by predicted uplift
+Quartile   Users        Predicted extra conversions per 100,000
+       1     698,366        397.07
+       2     698,366         21.02
+       3     698,366          2.90
+       4     698,365        -13.83
+
+Saved scores to /home/IBN-5100/Projects/advertising-incrementality/data/processed/validation_interaction_scores.parquet

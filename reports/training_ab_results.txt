@@ -1,0 +1,27 @@
+EXPLORATORY A/B RESULTS — TRAINING SET
+
+Control users: 1,257,772
+Treatment users: 7,131,386
+Treatment allocation: 85.01%
+
+Control conversions: 2,423
+Treatment conversions: 21,838
+
+Control conversion rate: 0.1926%
+Treatment conversion rate: 0.3062%
+
+Absolute lift: 0.1136 percentage points
+Relative lift: 58.96%
+
+95% CI for absolute lift:
+[0.1049, 0.1223] percentage points
+
+Estimated additional conversions per 100,000 eligible users:
+113.58
+95% CI: [104.91, 122.25]
+
+Z-statistic: 21.8711
+Two-sided p-value: 4.89812e-106
+
+These results are exploratory and describe the released benchmark.
+They do not establish actual campaign profitability.

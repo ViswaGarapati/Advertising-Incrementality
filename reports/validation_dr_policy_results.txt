@@ -1,0 +1,16 @@
+VALIDATION RESULTS BY DR UPLIFT QUARTILE
+Quartile      Control    Treatment    Lift per 100,000       95% CI
+       1       94,201      604,165        320.19    [258.87, 381.51]
+       2            0      698,366    Cannot estimate: missing arm
+       3      245,502      452,864         10.23    [2.00, 18.45]
+       4       80,077      618,288         10.29    [-5.94, 26.52]
+
+POLICY COMPARISON PER 100,000 ELIGIBLE USERS
+DR uplift targeting:     80.05
+Conversion targeting:    100.63
+Random targeting:        29.67
+
+PAIRED VALIDATION COMPARISON
+Users selected by both: 474,265 (67.91% of DR targets)
+Conversion minus DR uplift per 100,000 eligible users: +20.58
+Approximate paired 95% CI: [+15.62, +25.53]

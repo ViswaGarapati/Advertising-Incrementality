@@ -1,0 +1,19 @@
+VALIDATION RESULTS BY PREDICTED UPLIFT
+Units: extra conversions per 100,000 users in that quartile
+Quartile       Users     Observed lift          95% CI
+       1     698,366         353.64    [298.81, 408.46]
+       2     698,366          10.67    [1.13, 20.21]
+       3     698,366           5.29    [2.56, 8.03]
+       4     698,365          82.59    [57.05, 108.13]
+
+POLICY COMPARISON AT THE SAME 25% BUDGET
+Units: estimated extra conversions per 100,000 eligible users
+Uplift targeting:      88.41
+Conversion targeting:  100.63
+Random targeting:      29.67
+
+PAIRED VALIDATION COMPARISON
+Users selected by both policies: 475,524
+Share of uplift targets also selected by conversion: 68.09%
+Conversion minus uplift per 100,000 eligible users: +12.22
+Approximate paired 95% CI: [+5.21, +19.22]

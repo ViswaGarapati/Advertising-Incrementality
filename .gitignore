@@ -1,0 +1,22 @@
+# Local Python environment
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large datasets: download separately
+data/raw/
+data/processed/
+
+# Saved model files
+*.pkl
+*.joblib
+
+# Local secrets
+.env
+
+# Editor settings
+.vscode/

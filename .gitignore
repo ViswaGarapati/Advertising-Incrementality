@@ -8,6 +8,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Large datasets: download separately
+# Raw downloads and generated Parquet files are kept locally.
 data/raw/
 data/processed/
 

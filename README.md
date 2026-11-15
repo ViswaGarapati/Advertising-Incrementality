@@ -57,6 +57,18 @@ A separate simulation compared a single end-of-test check with two rules that al
 
 Repeated 5% checks nearly tripled the false-positive rate compared with a single final check. The Bonferroni rule kept false positives below 5% and used fewer users on average than the fixed-horizon test, but detected the simulated effect less often.
 
+## Project structure
+
+| Path | What you’ll find |
+| --- | --- |
+| [src/](src/) | Python scripts for preparing the data, training models, and evaluating targeting strategies. |
+| [models/](models/) | The frozen regression model used for the final test. |
+| [reports/](reports/) | The analysis plan, experiment results, and monitoring simulations. |
+| [dashboard.py](dashboard.py) | The Streamlit app for exploring the experiment and simulation results. |
+| [requirements.txt](requirements.txt) | Python packages and versions used by the project. |
+
+For the main findings, open the [held-out test results](reports/final_test_results.txt).
+
 ## Run the dashboard
 
 The Streamlit dashboard reads two saved reports from `reports/`:

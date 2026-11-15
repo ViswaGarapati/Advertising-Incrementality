@@ -7,6 +7,7 @@ REPORTS = Path(__file__).resolve().parent / "reports"
 
 st.set_page_config(page_title="Advertising incrementality", layout="wide")
 st.title("Advertising incrementality")
+st.caption("Source: Criteo Uplift Prediction Dataset v2.1")
 
 experiment_tab, monitoring_tab = st.tabs(
     ["Held-out experiment", "Monitoring simulation"]

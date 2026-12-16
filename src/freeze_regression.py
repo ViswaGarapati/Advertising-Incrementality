@@ -6,7 +6,6 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/processed"
 TRAIN = DATA / "train.parquet"
@@ -121,12 +120,13 @@ def main():
     print(f"Changed uplift-target memberships:     {changed_up:,}")
 
     if changed_conv or changed_up:
-        print(f"\nCandidate saved for inspection: {candidate}")
-        print("The refit changed the validation audience. Review before final testing.")
-        return
+        raise RuntimeError(
+            "The refit changed the validation audience. The frozen model was left "
+            f"unchanged. Review {candidate} before final testing."
+        )
 
     candidate.replace(MODEL)
-    print(f"\nBoth 25% validation audiences reproduced exactly.")
+    print("\nBoth 25% validation audiences reproduced exactly.")
     print(f"Frozen model saved to: {MODEL}")
 
 

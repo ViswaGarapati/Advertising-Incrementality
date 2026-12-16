@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#5158CC"
+
+[server]
+# Avoid recursive watches of the local data and environment on Linux.
+fileWatcherType = "none"

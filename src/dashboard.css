@@ -1,0 +1,56 @@
+/* The charts inherit Streamlit's foreground and adapt to the selected theme. */
+[data-testid="stMainBlockContainer"] {
+    max-width: 1160px;
+    padding: 3.25rem 2.5rem 2.5rem;
+}
+.ab {
+    --line: color-mix(in srgb, currentColor 15%, transparent);
+    --muted: color-mix(in srgb, currentColor 74%, transparent);
+    --subtle: color-mix(in srgb, currentColor 7%, transparent);
+    --teal: #0c9488;
+    --blue: #6264d7;
+    --slate: #8a98ad;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+}
+.ab * { box-sizing: border-box; }
+.ab .sub { color: var(--muted); font-size: .89rem; }
+.ab b { letter-spacing: -.02em; }
+.ab .label { font-size: .93rem; font-weight: 560; }
+.ab .value { font-size: clamp(1.68rem, 3.1vw, 2.1rem); font-weight: 650; letter-spacing: -.04em; }
+.ab .title { font-weight: 710; font-size: clamp(1.7rem, 4vw, 2.55rem); letter-spacing: -.045em; }
+.ab .section { font-size: 1.3rem; font-weight: 630; letter-spacing: -.025em; }
+.ab .row { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.ab .tag { font-size: .76rem; font-weight: 600; padding: .34rem .74rem; background: var(--subtle); border-radius: 2rem; }
+.ab .grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ab .pair { display: grid; gap: 1rem; grid-template-columns: 1.13fr 1fr; }
+.ab .card { padding: 1.08rem 1.25rem; border: 1px solid var(--line); border-radius: .95rem; }
+.ab .hero { background: #114844; color: #fcffff; border-color: transparent; }
+.ab .hero .sub { color: #c7e5df; }
+.ab .hero .value { color: #91f5d6; }
+.ab .chart { margin-top: 1rem; display: grid; gap: .9rem; }
+.ab .track { background: var(--subtle); border-radius: .24rem; margin-top: .26rem; position: relative; height: .68rem; }
+.ab .bar { height: 100%; border-radius: .24rem; position: absolute; }
+.ab .guide { position: absolute; height: 1.15rem; top: -.24rem; border-left: 2px dashed currentColor; opacity: .66; }
+.ab .interval { position: relative; height: .22rem; margin: 2.4rem 1.25rem 1.9rem; background: var(--line); }
+.ab .ci { position: absolute; top: -2px; height: 7px; background: var(--blue); border-radius: 9px; }
+.ab .dot { position: absolute; top: -6px; width: 15px; height: 15px; background: var(--blue); border: 2px solid white; border-radius: 50%; transform: translateX(-50%); }
+.ab .tick { position: absolute; top: .55rem; transform: translateX(-50%); font-size: .84rem; }
+.ab .tick.mid { top: -1.85rem; font-weight: 650; }
+.ab .interval .guide { height: 1.5rem; top: -.64rem; }
+.ab .note { font-size: .95rem; border-left: 3px solid var(--teal); padding: .3rem 0 .3rem .85rem; }
+.ab .extra { margin: .8rem 0 0; }
+@media (max-width: 850px) {
+    .ab .pair { grid-template-columns: 1fr; }
+    .ab .card { padding: 1rem; }
+    [data-testid="stMainBlockContainer"] { padding: 3.5rem 1rem 1.5rem; }
+}
+@media (max-width: 660px) {
+    .ab .grid { grid-template-columns: 1fr 1fr; gap: .55rem; }
+    .ab .hero { grid-column: 1 / -1; }
+    .ab .label { font-size: .87rem; }
+    .ab .sub { font-size: .81rem; }
+    .ab .row { gap: .2rem; }
+    .ab .card { padding: .85rem; }
+    .ab .value { font-size: 1.5rem; }
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 424" role="img" aria-labelledby="title desc">
+<title id="title">Held-out targeting results by audience size</title>
+<desc id="desc">Bars compare three policies. Each dot shows conversion minus uplift, with a paired 95% interval. Figures are extra conversions per 100,000 eligible users.</desc>
+<rect fill="#ffffff" x="1" y="1" width="1118" height="422" rx="20" stroke="#d5dfe7" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif" font-variant-numeric="tabular-nums">
+<text x="30" y="41" fill="#152c43" font-size="23" font-weight="700" text-anchor="start">Estimated extra conversions</text>
+<text x="585" y="41" fill="#152c43" font-size="23" font-weight="700" text-anchor="start">Conversion minus uplift</text>
+<circle cx="36" cy="72" r="6" fill="#078378"/>
+<text x="49" y="78" fill="#4a6075" font-size="16" font-weight="400" text-anchor="start">Conversion</text>
+<circle cx="188" cy="72" r="6" fill="#6460c9"/>
+<text x="201" y="78" fill="#4a6075" font-size="16" font-weight="400" text-anchor="start">Regression uplift</text>
+<circle cx="355" cy="72" r="6" fill="#8998b2"/>
+<text x="368" y="78" fill="#4a6075" font-size="16" font-weight="400" text-anchor="start">Random (expected)</text>
+<text x="585" y="78" fill="#4a6075" font-size="16" font-weight="400" text-anchor="start">Difference and paired 95% confidence interval</text>
+<text x="30" y="147" fill="#152c43" font-size="18" font-weight="700" text-anchor="start">10% reach</text>
+<rect x="142.0" y="114" width="256.4" height="12" fill="#078378" rx="3"/>
+<text x="406.3818693795985" y="126" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">86.58</text>
+<rect x="142.0" y="137" width="242.6" height="12" fill="#6460c9" rx="3"/>
+<text x="392.58261422472526" y="149" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">81.92</text>
+<rect x="142.0" y="160" width="34.5" height="12" fill="#8998b2" rx="3"/>
+<text x="184.49813788718322" y="172" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">11.65</text>
+<path d="M585 143H877" stroke="#c8d3df" stroke-width="2"/>
+<path d="M724.3 143H868.3" stroke="#6460c9" stroke-width="6" stroke-linecap="round"/>
+<circle cx="796.4" cy="143" r="8" fill="#35318b" stroke="white" stroke-width="2"/>
+<text x="899" y="149" fill="#152c43" font-size="18" font-weight="700" text-anchor="start">+4.67</text>
+<text x="961" y="149" fill="#4a6075" font-size="16" font-weight="400" text-anchor="start">[-0.48, +9.81]</text>
+<rect x="14" y="193" width="1092" height="92" fill="#eef6f6" rx="12"/>
+<text x="30" y="243" fill="#152c43" font-size="18" font-weight="700" text-anchor="start">25% reach</text>
+<text x="30" y="264" fill="#076d63" font-size="14" font-weight="700" text-anchor="start">Primary</text>
+<rect x="142.0" y="210" width="294.9" height="12" fill="#078378" rx="3"/>
+<text x="444.9072576982469" y="222" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">99.59</text>
+<rect x="142.0" y="233" width="292.8" height="12" fill="#6460c9" rx="3"/>
+<text x="442.7751839404124" y="245" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">98.87</text>
+<rect x="142.0" y="256" width="86.3" height="12" fill="#8998b2" rx="3"/>
+<text x="236.26015078572078" y="268" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">29.13</text>
+<path d="M585 239H877" stroke="#c8d3df" stroke-width="2"/>
+<path d="M673.0 239H809.3" stroke="#6460c9" stroke-width="6" stroke-linecap="round"/>
+<circle cx="741.1" cy="239" r="8" fill="#35318b" stroke="white" stroke-width="2"/>
+<text x="899" y="245" fill="#152c43" font-size="18" font-weight="700" text-anchor="start">+0.72</text>
+<text x="961" y="245" fill="#4a6075" font-size="16" font-weight="400" text-anchor="start">[-4.14, +5.59]</text>
+<text x="30" y="339" fill="#152c43" font-size="18" font-weight="700" text-anchor="start">50% reach</text>
+<rect x="142.0" y="306" width="326.0" height="12" fill="#078378" rx="3"/>
+<text x="476.0" y="318" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">110.09</text>
+<rect x="142.0" y="329" width="319.4" height="12" fill="#6460c9" rx="3"/>
+<text x="469.36688164229264" y="341" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">107.85</text>
+<rect x="142.0" y="352" width="172.5" height="12" fill="#8998b2" rx="3"/>
+<text x="322.49068943591607" y="364" fill="#152c43" font-size="15" font-weight="600" text-anchor="start">58.25</text>
+<path d="M585 335H877" stroke="#c8d3df" stroke-width="2"/>
+<path d="M700.6 335H824.1" stroke="#6460c9" stroke-width="6" stroke-linecap="round"/>
+<circle cx="762.4" cy="335" r="8" fill="#35318b" stroke="white" stroke-width="2"/>
+<text x="899" y="341" fill="#152c43" font-size="18" font-weight="700" text-anchor="start">+2.24</text>
+<text x="961" y="341" fill="#4a6075" font-size="16" font-weight="400" text-anchor="start">[-2.17, +6.65]</text>
+<path d="M731 100V375" stroke="#4a6075" stroke-width="1.5" stroke-dasharray="5 6"/>
+<text x="30" y="403" fill="#4a6075" font-size="16" font-weight="400" text-anchor="start">All estimates per 100,000 eligible users</text>
+<text x="591" y="403" fill="#4a6075" font-size="16" font-weight="400" text-anchor="middle">−10</text>
+<text x="731" y="403" fill="#4a6075" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<text x="871" y="403" fill="#4a6075" font-size="16" font-weight="400" text-anchor="middle">+10</text>
+</g></svg>

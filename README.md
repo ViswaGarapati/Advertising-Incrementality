@@ -1,89 +1,92 @@
 # Advertising Incrementality & Experimentation Decision Engine
 
-On 2.80 million held-out users in the Criteo uplift benchmark, assignment to advertising increased conversions by an estimated **116.50 per 100,000 eligible users**. At a 25% targeting budget, conversion-based and uplift-based targeting produced similar estimates. The held-out comparison was consistent with a small advantage for either policy.
+**Did assigning users to advertising lead to more conversions?** On 2,796,971 held-out users in the Criteo benchmark, the estimate was **116.50 extra conversions per 100,000 eligible users**. The 95% confidence interval was 101.33 to 131.68.
 
-## Business problem
+**Who should receive the ads?** At the planned 25% reach, conversion targeting and regression uplift both had much higher estimates than random targeting. The model-to-model difference was small enough that either strategy could plausibly be ahead.
 
-An advertiser deciding whom to target faces two questions. Who is likely to buy after receiving an ad? And whose purchase decision is likely to change because of the ad? A customer can score highly on the first question even if they would buy without advertising.
+![Extra conversions at 10%, 25% and 50% reach. The paired 95% interval for conversion minus uplift includes zero at all three budgets.](reports/targeting_comparison.svg)
 
-This project measures how advertising assignment affects conversion and evaluates three ways to select an audience under the same targeting budget.
+[Run the dashboard](#run-the-dashboard) · [Read the test report](reports/final_test_results.txt) · [Reproduce the analysis](src/README.md)
 
-## Data and experiment design
+## Run the dashboard
 
-The analysis uses the corrected Criteo Uplift Prediction Dataset, version 2.1. It contains **13,979,592 records**, with 12 anonymized features and indicators for treatment assignment, conversion, visit, and exposure. The pipeline converts the raw data to Parquet and checks the columns, missing values, and binary indicators.
+The app reads the two small experiment and simulation reports included here. You can explore it without downloading the 14 million records or training models. From the repository folder on Linux or macOS, use Python 3.12 with a fresh virtual environment.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dashboard.txt
+python -m streamlit run dashboard.py
+```
+
+Open the local URL printed by Streamlit. If you already have an active project environment, start at the install command.
+
+- **Experiment** shows the conversion rates and paired comparison. Switch among 10%, 25% and 50% reach to see how much the audiences overlap.
+- **Economics** lets you set the contribution margin, cost per target and targeting rule. Compare net contributions, see the break-even price for expanding reach and download your nine scenarios.
+- **Monitoring** compares false positives and power when an experiment allows up to five checks. Download the six simulation results for a closer look.
+
+## Experiment design
+
+The corrected Criteo Uplift Prediction Dataset v2.1 contains **13,979,592 records**. Each has 12 anonymized features plus treatment assignment, conversion, visit and exposure. The [analysis plan](reports/analysis_plan.md) defines conversion as the primary outcome. The intention-to-treat comparison includes everyone in their assigned group, even when a user assigned to advertising never saw an ad.
 
 | Split | Users | Purpose |
 | --- | ---: | --- |
-| Training | 8,389,158 | Estimate effects, check feature balance, and fit models |
-| Validation | 2,793,463 | Compare targeting policies and select models for the final test |
-| Test | 2,796,971 | Evaluate the frozen policies on held-out users |
-
-The primary outcome is conversion. The primary estimand is the **intention-to-treat effect**. It compares conversion rates by assigned group, including treatment-assigned users who did not receive an ad.
-
-## Did advertising assignment increase conversion?
+| Training | 8,389,158 | Check balance, estimate exploratory effects and fit candidate models |
+| Validation | 2,793,463 | Compare policies, diagnose tied scores and freeze the final ranking rules |
+| Test | 2,796,971 | Estimate the overall effect and evaluate the frozen policies |
 
 | Held-out group | Users | Conversions | Conversion rate |
 | --- | ---: | ---: | ---: |
 | Control | 419,385 | 825 | 0.1967% |
 | Treatment | 2,377,586 | 7,447 | 0.3132% |
 
-The absolute increase was **0.1165 percentage points**, equivalent to **116.50 additional conversions per 100,000 eligible users**. The 95% confidence interval ranged from **101.33 to 131.68** additional conversions per 100,000. Relative to the control conversion rate, the increase was **59.22%**.
+The absolute increase was **0.1165 percentage points**, or **59.22% relative to control**. A two-sided pooled two-proportion test gave p = 1.45 × 10⁻³⁷. The confidence interval uses separate variance estimates for the two arms.
 
-## Who should receive the ads?
+## Targeting at equal reach
 
-Conversion targeting ranks users by their predicted probability of converting under treatment. Uplift targeting ranks users by the predicted increase in their conversion probability from treatment.
+Conversion targeting ranks customers by their predicted chance of buying under treatment. Uplift targeting ranks them by how much treatment is predicted to change that chance. A customer likely to buy anyway can rank highly on the first measure and low on the second.
 
-The validation analysis compared regression, tree-based, and doubly robust uplift models. The regression model was frozen before the final test, and its saved parameters reproduced both validation audiences exactly.
+We compared regression, tree and doubly robust uplift models on validation data. The [selection record](reports/policy_freeze.md) explains the choice of regression and the rule for breaking ties. The saved coefficients [reproduced both validation audiences](reports/regression_freeze_check.txt) exactly.
 
-The table shows estimated extra conversions **per 100,000 eligible users**. A 25% budget means each policy can target 25,000 of those users.
+The unit throughout is **extra conversions per 100,000 eligible users**, including people outside the selected audience. Random targeting is the expected result at the same reach. The last column compares conversion targeting with regression uplift.
 
-| Share targeted | Conversion targeting | Regression uplift targeting | Random targeting, expected |
+| Reach | Conversion | Uplift | Random | Difference and paired 95% CI |
+| --- | ---: | ---: | ---: | ---: |
+| 10% | 86.58 | 81.92 | 11.65 | +4.67 [−0.48, +9.81] |
+| **25%** | **99.59** | **98.87** | **29.13** | **+0.72 [−4.14, +5.59]** |
+| 50% | 110.09 | 107.85 | 58.25 | +2.24 [−2.17, +6.65] |
+
+At 25% reach the two models selected **699,243 users each**, with **88.69% overlap**. The paired interval accounts for shared users. Differences use unrounded policy values. The 10% and 50% comparisons are exploratory.
+
+## What would a larger audience cost?
+
+Suppose each extra conversion contributes ₹1,000 and each targeted user costs ₹1. Expanding conversion targeting from 10% to 25% reaches 15,000 more people per 100,000 eligible users. It adds an estimated 13.01 conversions, worth ₹13,010, for ₹15,000 in extra costs. **Estimated net contribution falls by ₹1,990.** The added reach breaks even at about **₹0.87 per additional target**.
+
+These are hypothetical prices applied to rounded benchmark estimates. The [81 planned scenarios](reports/economic_scenarios.csv) combine three budgets, three targeting rules, three margins and three prices. The dashboard also supports custom assumptions.
+
+## What happens when we check early?
+
+The [simulation](reports/sequential_monitoring.csv) ran 20,000 experiments per scenario. Zero true lift measures the false-positive rate. A true lift of 40 extra conversions per 100,000 measures power.
+
+| Monitoring rule | False positives | Power at +40 | Mean users at +40 |
 | --- | ---: | ---: | ---: |
-| 10% | 86.58 | 81.92 | 11.65 |
-| 25% | 99.59 | 98.87 | 29.13 |
-| 50% | 110.09 | 107.85 | 58.25 |
-
-At the primary 25% budget, **88.69% of the users selected by uplift targeting** were also selected by conversion targeting. Conversion targeting led by **0.72** extra conversions per 100,000 eligible users. The paired 95% confidence interval ranged from **−4.14 to +5.59**. Both policies had higher point estimates than random targeting, while the difference between the two model-based policies remained uncertain.
-
-## What happens when an experiment is checked early?
-
-A separate simulation compared a single end-of-test check with two rules that allowed up to five checks. Runs with zero true lift measured false positives. Runs with a true lift of 40 additional conversions per 100,000 users measured power, the probability of detecting the effect.
-
-| Monitoring rule | False-positive rate | Power at +40 per 100,000 | Average users enrolled at +40 |
-| --- | ---: | ---: | ---: |
-| Single fixed-horizon check | 4.92% | 87.07% | 1,000,000 |
+| One final check | 4.92% | 87.07% | 1,000,000 |
 | Repeated checks at 5% | 14.25% | 90.34% | 535,520 |
 | Bonferroni checks at 1% | 3.23% | 72.57% | 721,920 |
 
-Repeated 5% checks nearly tripled the false-positive rate compared with a single final check. The Bonferroni rule kept false positives below 5% and used fewer users on average than the fixed-horizon test, but detected the simulated effect less often.
+Repeated 5% checks nearly tripled the false-positive rate. The stricter Bonferroni rule reduced false positives and used fewer users on average than a single final check, at the cost of lower power.
 
-## Project structure
+## Reproduce and verify
 
-| Path | What you’ll find |
-| --- | --- |
-| [src/](src/) | Python scripts for preparing the data, training models, and evaluating targeting strategies. |
-| [models/](models/) | The frozen regression model used for the final test. |
-| [reports/](reports/) | The analysis plan, experiment results, and monitoring simulations. |
-| [dashboard.py](dashboard.py) | The Streamlit app for exploring the experiment and simulation results. |
-| [requirements.txt](requirements.txt) | Python packages and versions used by the project. |
-
-For the main findings, open the [held-out test results](reports/final_test_results.txt).
-
-## Run the dashboard
-
-The Streamlit dashboard reads two saved reports from `reports/`:
-
-- `final_test_results.txt` contains the held-out experiment and targeting results.
-- `sequential_monitoring.csv` contains the six monitoring simulation results.
-
-From the project folder, with the Python environment activated and Streamlit installed, run:
+The [analysis guide](src/README.md) lists the scripts in execution order and distinguishes the final validation reports from earlier diagnostics. The [tests](tests/) use saved summaries and small synthetic data. They run without the raw Criteo file.
 
 ```bash
-python -m streamlit run dashboard.py --server.fileWatcherType=none
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 ```
 
-Open the local URL printed in the terminal. The **Held-out experiment** tab displays the final report. The **Monitoring simulation** tab lets you switch between false-positive rates and power.
+The pipeline uses DuckDB and Parquet for data processing, scikit-learn for modelling, NumPy and SciPy for statistical analysis, and Streamlit for exploration. The [frozen model](models/) and [reports](reports/) are included in the repository.
 
 ## Limitations
 
-This retrospective analysis uses a released benchmark with anonymized features and privacy transformations. These limit how directly the estimated effects apply to a particular advertiser, audience, or campaign. The targeting results measure incremental conversions. Estimating campaign profit would also require actual advertising costs and margins per conversion.
+This is a retrospective study of a privacy-transformed benchmark pooling multiple experiments. The released fields limit checks for dependence across advertisers, campaigns and users. The estimates describe this dataset. Real campaign decisions require live validation, actual margins and delivery costs.

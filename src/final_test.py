@@ -5,7 +5,10 @@ from pathlib import Path
 import duckdb
 from scipy.stats import norm
 
-from freeze_regression import probability_sql
+if __package__:
+    from .freeze_regression import probability_sql
+else:
+    from freeze_regression import probability_sql
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,8 +87,7 @@ def policy_result(con, n, budget, overall_lift):
         f"Regression uplift targeting: {uplift_value * SCALE:.2f}",
         f"Random targeting (expected): {share * overall_lift * SCALE:.2f}",
         f"Conversion minus uplift: {gap * SCALE:+.2f}",
-        f"Paired 95% CI: [{(gap - margin) * SCALE:+.2f}, "
-        f"{(gap + margin) * SCALE:+.2f}]",
+        (f"Paired 95% CI: [{(gap - margin) * SCALE:+.2f}, {(gap + margin) * SCALE:+.2f}]"),
         f"Target audience overlap: {overlap / k:.2%}",
     ]
 
@@ -113,9 +115,14 @@ def main():
             FROM predictions
         """)
 
-        n, unique_ids = con.execute(
-            "SELECT COUNT(*), COUNT(DISTINCT row_id) FROM ranked"
-        ).fetchall()[0]
+        n, unique_ids, invalid = con.execute("""
+            SELECT COUNT(*), COUNT(DISTINCT row_id),
+                   COUNT(*) FILTER (WHERE treatment IS NULL OR treatment NOT IN (0, 1)
+                                    OR conversion IS NULL OR conversion NOT IN (0, 1))
+            FROM ranked
+        """).fetchall()[0]
+        if invalid:
+            raise ValueError(f"Invalid treatment or conversion in {invalid:,} test rows.")
         if n != EXPECTED_ROWS or unique_ids != n:
             raise ValueError(f"Unexpected test data: {n:,} rows, {unique_ids:,} IDs.")
 
@@ -142,8 +149,10 @@ def main():
             f"Absolute lift: {100 * lift:+.4f} percentage points",
             f"Relative lift: {lift / p0:+.2%}",
             f"Extra conversions per 100,000 eligible users: {lift * SCALE:+.2f}",
-            f"95% CI per 100,000: [{(lift - Z95 * se) * SCALE:+.2f}, "
-            f"{(lift + Z95 * se) * SCALE:+.2f}]",
+            (
+                f"95% CI per 100,000: [{(lift - Z95 * se) * SCALE:+.2f}, "
+                f"{(lift + Z95 * se) * SCALE:+.2f}]"
+            ),
             f"Two-sided p-value: {p_value:.6g}",
             "\nPOLICY VALUES — extra conversions per 100,000 eligible users",
         ]

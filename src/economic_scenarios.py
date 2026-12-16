@@ -1,56 +1,50 @@
+"""Shared scenario calculations for the CSV export and dashboard."""
+
 import csv
-import re
 from itertools import product
-from pathlib import Path
+from math import isfinite
 
-ROOT = Path(__file__).resolve().parents[1]
-reports = ROOT / "reports"
-text = (reports / "final_test_results.txt").read_text(encoding="utf-8")
+if __package__:
+    from .results import REPORTS, SCALE, parse_experiment
+else:  # Also support python src/economic_scenarios.py.
+    from results import REPORTS, SCALE, parse_experiment
 
-margins = [500, 1000, 2500]
-costs = [0.50, 1.00, 2.00]
-policies = {
-    "Conversion targeting": "conversion",
-    "Regression uplift targeting": "uplift",
-    "Random targeting (expected)": "random",
-}
 
-rows = []
-budget = None
+MARGINS = (500, 1000, 2500)
+COSTS = (0.50, 1.00, 2.00)
 
-for line in text.splitlines():
-    match = re.match(r"^Budget: (\d+)%", line)
-    if match:
-        budget = int(match.group(1))
-        continue
 
-    label, _, value = line.partition(":")
-    if budget is None or label not in policies:
-        continue
+def scenarios(experiment, margins=MARGINS, costs=COSTS):
+    """Apply a uniform cost per target to the nominal budget per 100k eligible users."""
+    for budget, policy in experiment.policies.items():
+        targeted = SCALE * budget / 100
+        for name, extra in policy.values.items():
+            for margin, cost in product(margins, costs):
+                if not (isfinite(margin) and isfinite(cost) and margin >= 0 and cost >= 0):
+                    raise ValueError("Margin and cost must be finite and nonnegative.")
+                yield {
+                    "budget_pct": budget,
+                    "policy": name,
+                    "margin_per_conversion_inr": margin,
+                    "cost_per_target_inr": cost,
+                    "extra_conversions_per_100k_eligible": extra,
+                    "net_contribution_per_100k_eligible_inr": round(
+                        extra * margin - targeted * cost, 2
+                    ),
+                    "break_even_cost_per_target_inr": round(extra * margin / targeted, 4),
+                }
 
-    extra = float(value)
-    targeted = 100_000 * budget / 100
 
-    for margin, cost in product(margins, costs):
-        rows.append({
-            "budget_pct": budget,
-            "policy": policies[label],
-            "margin_per_conversion_inr": margin,
-            "cost_per_target_inr": cost,
-            "extra_conversions_per_100k_eligible": extra,
-            "net_contribution_per_100k_eligible_inr": round(
-                extra * margin - targeted * cost, 2
-            ),
-            "break_even_cost_per_target_inr": round(extra * margin / targeted, 4),
-        })
+def main():
+    experiment = parse_experiment((REPORTS / "final_test_results.txt").read_text(encoding="utf-8"))
+    rows = list(scenarios(experiment))
+    output = REPORTS / "economic_scenarios.csv"
+    with output.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Saved {len(rows)} scenarios to {output}")
 
-if len(rows) != 81:
-    raise ValueError(f"Expected 81 scenarios from the final report, found {len(rows)}.")
 
-output = reports / "economic_scenarios.csv"
-with output.open("w", newline="", encoding="utf-8") as file:
-    writer = csv.DictWriter(file, fieldnames=rows[0].keys())
-    writer.writeheader()
-    writer.writerows(rows)
-
-print(f"Saved {len(rows)} scenarios to {output}")
+if __name__ == "__main__":
+    main()

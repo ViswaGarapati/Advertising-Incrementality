@@ -15,6 +15,7 @@ data/processed/
 # Saved model files
 *.pkl
 *.joblib
+models/*.candidate.json
 
 # Local secrets
 .env
